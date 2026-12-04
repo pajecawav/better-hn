@@ -16,6 +16,10 @@
 		a {
 			text-decoration: underline;
 		}
+
+		a[aria-current="page"] {
+			font-weight: 600;
+		}
 	}
 
 	.about {
@@ -23,4 +27,23 @@
 			margin-block: var(--size-4);
 		}
 	}
+}
+
+.activityPages {
+	display: flex;
+	gap: var(--size-4);
+	margin-top: var(--size-4);
+}
+
+.activityComment .info {
+	color: var(--neutral-600);
+}
+
+.dark .activityComment .info {
+	color: var(--neutral-400);
+}
+
+.activityLink,
+.activityPages a {
+	text-decoration: underline;
 }
