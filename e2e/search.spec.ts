@@ -1,10 +1,18 @@
-import { test, expect } from "@playwright/test";
+import type { Page } from "@playwright/test";
+import { test, expect } from "./fixtures";
 
 const HITS_PER_PAGE = 30;
 
+const openSearch = async (page: Page, path = "/search") => {
+	await page.goto(path);
+	// SSR renders the input before hydration attaches its event handlers.
+	await expect(page.getByTestId("search-input")).toBeFocused();
+	await expect(page.getByTestId("search-feed")).toBeVisible();
+};
+
 test.describe("Search page", () => {
 	test("opens with the default popular stories feed", async ({ page }) => {
-		await page.goto("/search");
+		await openSearch(page);
 
 		await expect(page).toHaveURL("/search");
 		await expect(page.getByTestId("search-input")).toBeVisible();
@@ -19,7 +27,7 @@ test.describe("Search page", () => {
 	});
 
 	test("searches as you type and syncs the query to the URL", async ({ page }) => {
-		await page.goto("/search");
+		await openSearch(page);
 		await page.getByTestId("search-input").fill("rust");
 
 		await expect(page).toHaveURL(/q=rust/);
@@ -30,7 +38,7 @@ test.describe("Search page", () => {
 	});
 
 	test("sorts by date via the select", async ({ page }) => {
-		await page.goto("/search?q=rust");
+		await openSearch(page, "/search?q=rust");
 		await expect(page.getByTestId("search-feed")).toBeVisible();
 
 		await page.getByTestId("sort-select").selectOption("date");
@@ -40,14 +48,14 @@ test.describe("Search page", () => {
 	});
 
 	test("shows the empty state for a non-matching query", async ({ page }) => {
-		await page.goto("/search");
+		await openSearch(page);
 		await page.getByTestId("search-input").fill("qzwxecrv12345noresults");
 
 		await expect(page.getByTestId("search-empty")).toBeVisible();
 	});
 
 	test("filters by time range via the select", async ({ page }) => {
-		await page.goto("/search");
+		await openSearch(page);
 		await expect(page.getByTestId("search-feed")).toBeVisible();
 
 		await page.getByTestId("range-select").selectOption("week");
@@ -62,7 +70,7 @@ test.describe("Search page", () => {
 	});
 
 	test("supports advanced query syntax", async ({ page }) => {
-		await page.goto("/search");
+		await openSearch(page);
 		await page.getByTestId("search-input").fill("story:8863");
 
 		const items = page.getByTestId("feed-item");
@@ -70,7 +78,7 @@ test.describe("Search page", () => {
 	});
 
 	test("highlights query matches in titles", async ({ page }) => {
-		await page.goto("/search");
+		await openSearch(page);
 		await page.getByTestId("search-input").fill("rust");
 
 		await expect(page.getByTestId("search-feed")).toBeVisible();
@@ -78,7 +86,7 @@ test.describe("Search page", () => {
 	});
 
 	test("clears title highlights when the query is erased", async ({ page }) => {
-		await page.goto("/search");
+		await openSearch(page);
 		const input = page.getByTestId("search-input");
 		await input.click();
 
@@ -100,7 +108,7 @@ test.describe("Search page", () => {
 	});
 
 	test("appends the next page via More", async ({ page }) => {
-		await page.goto("/search");
+		await openSearch(page);
 		await expect(page.getByTestId("search-feed")).toBeVisible();
 
 		const items = page.getByTestId("feed-item");

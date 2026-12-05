@@ -1,4 +1,5 @@
 import { defineConfig } from "@playwright/test";
+import { API_URL, APP_URL } from "./e2e/support/data";
 
 export default defineConfig({
 	testDir: "./e2e",
@@ -11,22 +12,25 @@ export default defineConfig({
 		["html", { outputFolder: "playwright-report" }],
 	],
 	use: {
-		baseURL: "http://localhost:3000",
+		baseURL: APP_URL,
+		serviceWorkers: "block",
 		trace: "on-first-retry",
 		screenshot: "only-on-failure",
 	},
-	expect: {
-		// e2e hit live third-party APIs (hackerwebapp, Algolia); their cold
-		// latency can exceed the default 5s, especially the empty-query
-		// Algolia search which scans the whole index.
-		timeout: 10_000,
-	},
-	webServer: {
-		// NB: run vite directly, bypassing the pnpm wrapper — pnpm 12.6.0 broke
-		// signal forwarding for non-interactive runs (pnpm#7374), leaving
-		// Playwright unable to kill the webServer on teardown, hanging CI.
-		command: "node node_modules/vite/bin/vite.js preview",
-		url: "http://localhost:3000",
-		reuseExistingServer: !process.env.CI,
-	},
+	webServer: [
+		{
+			command: "node e2e/support/api-server.ts",
+			url: `${API_URL}/__health`,
+			reuseExistingServer: false,
+		},
+		{
+			// NB: run vite directly, bypassing the pnpm wrapper — pnpm 12.6.0 broke
+			// signal forwarding for non-interactive runs (pnpm#7374), leaving
+			// Playwright unable to kill the webServer on teardown, hanging CI.
+			command: "node node_modules/vite/bin/vite.js preview --port 3100",
+			url: APP_URL,
+			env: { BHN_API_URL: API_URL },
+			reuseExistingServer: false,
+		},
+	],
 });

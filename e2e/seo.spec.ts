@@ -1,9 +1,7 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./fixtures";
+import { APP_URL } from "./support/data";
 
 const SITE = "https://bhn.pajecawav.dev";
-// playwright.config.ts webServer base url — request fixtures would follow the
-// redirect, so the redirect test needs a manual fetch against it
-const BASE_URL = "http://localhost:3000";
 
 test.describe("SEO — response codes", () => {
 	test("unknown topic responds 404, not a soft-404", async ({ request }) => {
@@ -21,7 +19,7 @@ test.describe("SEO — response codes", () => {
 	});
 
 	test("/ permanently redirects to /top", async () => {
-		const res = await fetch(new URL("/", BASE_URL), { redirect: "manual" });
+		const res = await fetch(new URL("/", APP_URL), { redirect: "manual" });
 		expect(res.status).toBe(308);
 		expect(res.headers.get("location")).toBe("/top");
 	});
