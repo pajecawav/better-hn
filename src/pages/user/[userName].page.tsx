@@ -168,21 +168,18 @@ export default definePage({
 						<Link href={profilePath} aria-current={activityTab ? undefined : "page"}>
 							profile
 						</Link>
-						{" / "}
 						<Link
 							href={activityPath("submissions")}
 							aria-current={activityTab === "submissions" ? "page" : undefined}
 						>
 							submissions
 						</Link>
-						{" / "}
 						<Link
 							href={activityPath("comments")}
 							aria-current={activityTab === "comments" ? "page" : undefined}
 						>
 							comments
 						</Link>
-						{" / "}
 						<Link
 							href={`https://news.ycombinator.com/favorites?id=${encodeURIComponent(user.id)}`}
 						>

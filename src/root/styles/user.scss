@@ -11,14 +11,22 @@
 	}
 
 	.links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--size-4);
 		margin-block: var(--size-4);
 
 		a {
-			text-decoration: underline;
+			color: var(--neutral-400);
+
+			&:hover {
+				text-decoration: underline;
+			}
 		}
 
 		a[aria-current="page"] {
-			font-weight: 600;
+			color: inherit;
+			text-decoration: underline;
 		}
 	}
 
