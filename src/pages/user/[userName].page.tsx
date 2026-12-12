@@ -54,7 +54,7 @@ const ActivityList = ({
 			) : (
 				<div>
 					{activity.items.map(comment => (
-						<article class="comment activityComment" data-testid="user-comment">
+						<article class="comment" data-testid="user-comment">
 							<p class="info">
 								{timeAgo(comment.time)}
 								{" | "}
