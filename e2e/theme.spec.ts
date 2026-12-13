@@ -1,6 +1,16 @@
 import { test, expect } from "./fixtures";
 
 test.describe("Theme toggle", () => {
+	test("keeps the dark theme color after the search island hydrates", async ({ page }) => {
+		await page.emulateMedia({ colorScheme: "dark" });
+		await page.goto("/search", { waitUntil: "networkidle" });
+		await expect(page.locator("html")).toHaveClass(/dark/);
+		await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute(
+			"content",
+			"#18181b",
+		);
+	});
+
 	test("switches between light and dark themes", async ({ page }) => {
 		await page.emulateMedia({ colorScheme: "light" });
 		await page.goto("/top");
