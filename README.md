@@ -6,6 +6,20 @@ An alternative frontend for Hacker News available at [bhn.pajecawav.dev](https:/
 
 [![Screenshot](https://github.com/user-attachments/assets/5504a3ae-8bbc-4db6-a413-82e25dc546d9)](https://bhn.pajecawav.dev)
 
+## Run with Docker
+
+```sh
+docker build -t better-hn .
+docker run --rm -p 127.0.0.1:3000:3000 better-hn
+```
+
+Open <http://localhost:3000>. By default the container uses the public
+Better HN API. To use your own instance, set `BHN_API_URL` at runtime, for
+example `http://better-hn-api:3000` when both services share a Compose network.
+
+The image uses the public Better HN domain for canonical URLs. To include its
+sitemap, build with `--build-arg GENERATE_SITEMAP=1`; that step queries Algolia.
+
 ## Tests
 
 ```sh

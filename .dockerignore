@@ -1,0 +1,10 @@
+.git
+.env
+.env.*
+node_modules
+.output
+.wrangler
+*.tsbuildinfo
+playwright-report
+test-results
+src/public/sitemap.xml
