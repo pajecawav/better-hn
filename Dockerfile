@@ -1,17 +1,17 @@
-FROM node:26.13.1-bookworm-slim AS build
+FROM node:26.15.0-bookworm-slim AS base
 WORKDIR /app
 
+FROM base AS build
 ENV HUSKY=0
-RUN npm install --global pnpm@12.23.0
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+RUN npm install --global "$(node -p "require('./package.json').packageManager")"
 RUN pnpm install --frozen-lockfile
 
 COPY . .
 ARG GENERATE_SITEMAP=
 RUN CI="$GENERATE_SITEMAP" NITRO_PRESET=node-server pnpm build
 
-FROM node:26.13.1-bookworm-slim
-WORKDIR /app
+FROM base
 
 ENV NODE_ENV=production \
     NITRO_HOST=0.0.0.0 \
