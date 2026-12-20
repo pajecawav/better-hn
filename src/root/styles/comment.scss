@@ -12,6 +12,10 @@
 
 .commentBody {
 	outline-offset: 5px;
+
+	> .info {
+		text-wrap: balance;
+	}
 }
 
 .info {

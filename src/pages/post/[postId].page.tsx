@@ -33,7 +33,8 @@ const PostHeader = ({ post, content }: { post: TopicItem; content?: string }) =>
 					)}
 					{post.time_ago} |{" "}
 					<Link href={discussion}>
-						{post.comments_count} {post.comments_count === 1 ? "comment" : "comments"}
+						{post.comments_count}&nbsp;
+						{post.comments_count === 1 ? "comment" : "comments"}
 					</Link>
 				</p>
 
