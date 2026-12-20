@@ -16,6 +16,7 @@ export const user: User = {
 
 const comment = (id: number): Comment => ({
 	id,
+	type: "comment",
 	user: "pg",
 	time: NOW / 1000 - 3600,
 	time_ago: "1 hour ago",
@@ -25,8 +26,18 @@ const comment = (id: number): Comment => ({
 	url: `/item?id=${id}`,
 });
 
+export const thread: Comment = {
+	...comment(9224),
+	parent: 8863,
+	user: "BrandonM",
+	content: "<p>I have a few qualms with this app:",
+	comments: [comment(9272)],
+	comments_count: 1,
+};
+
 export const post: Post = {
 	id: 8863,
+	type: "link",
 	title: "My YC app: Dropbox - Throw away your USB drive",
 	points: 100,
 	user: "pg",
@@ -36,7 +47,7 @@ export const post: Post = {
 	domain: "example.com",
 	comments_count: 28,
 	comments: [
-		{ ...comment(10000), comments: [comment(10001)], comments_count: 1 },
+		thread,
 		...Array.from({ length: 15 }, (_, i) => comment(10100 + i)),
 		comment(11003),
 		...Array.from({ length: 10 }, (_, i) => comment(12000 + i)),

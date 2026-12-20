@@ -11,6 +11,19 @@ test.describe("Post page", () => {
 		await expect(comments.first()).toBeVisible();
 	});
 
+	test("opens a comment permalink with replies and a parent link", async ({ page }) => {
+		const response = await page.goto("/post/9224");
+		expect(response?.status()).toBe(200);
+		await expect(page).toHaveTitle("Comment by BrandonM | Better HN");
+		await expect(page.locator("#comment-9224")).toContainText("I have a few qualms");
+		await expect(page.locator("#comment-9272")).toBeVisible();
+		await expect(page.getByRole("link", { name: "parent" }).first()).toHaveAttribute(
+			"href",
+			"/post/8863#comment-9224",
+		);
+		await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(0);
+	});
+
 	test("collapses and expands comment", async ({ page }) => {
 		await page.goto("/post/8863");
 

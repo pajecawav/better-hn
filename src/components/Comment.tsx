@@ -5,14 +5,14 @@ import { Link } from "./Link";
 interface CommentProps {
 	comment: CommentType;
 	rootId: number;
-	parentId?: number;
+	parentHref?: string;
 	prevId?: number;
 	nextId?: number;
 }
 
 const commentLink = (id: number) => `#comment-${id}`;
 
-export const Comment = ({ comment, rootId, parentId, prevId, nextId }: CommentProps) => {
+export const Comment = ({ comment, rootId, parentHref, prevId, nextId }: CommentProps) => {
 	return (
 		<article id={`comment-${comment.id}`} class="comment" data-testid="comment">
 			<div class="commentBody" tabindex={-1} data-testid="comment-body">
@@ -29,10 +29,10 @@ export const Comment = ({ comment, rootId, parentId, prevId, nextId }: CommentPr
 							<Link href={commentLink(rootId)}>root</Link>
 						</>
 					)}
-					{parentId && (
+					{parentHref && (
 						<>
 							{" | "}
-							<Link href={commentLink(parentId)}>parent</Link>
+							<Link href={parentHref}>parent</Link>
 						</>
 					)}
 					{prevId && (
@@ -86,7 +86,7 @@ export const Comment = ({ comment, rootId, parentId, prevId, nextId }: CommentPr
 							<Comment
 								comment={reply}
 								rootId={rootId}
-								parentId={comment.id}
+								parentHref={commentLink(comment.id)}
 								prevId={comment.comments[index - 1]?.id}
 								nextId={comment.comments[index + 1]?.id}
 							/>

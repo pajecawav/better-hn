@@ -6,7 +6,7 @@ import { Comment } from "~/components/Comment";
 import { Link } from "~/components/Link";
 import { bhnApiUrl } from "~/lib/api";
 import { replaceHnPostLinks } from "~/lib/link";
-import type { Post } from "~/lib/post";
+import type { Comment as CommentItem, Post } from "~/lib/post";
 import { htmlToText, jsonLdScript, postJsonLd, seoHead } from "~/lib/seo";
 import { buildPageTitle } from "~/lib/title";
 
@@ -20,15 +20,37 @@ export default definePage({
 
 		event.res.headers.set("cache-control", "public, max-age=60, stale-while-revalidate=10");
 
-		const post = await withServerTiming(event, "fetch", () =>
-			$fetch<Post>(bhnApiUrl(`/item/${postId}`)),
+		const item = await withServerTiming(event, "fetch", () =>
+			$fetch<Post | CommentItem>(bhnApiUrl(`/item/${postId}`)),
 		);
 
-		// The API answers 200 with an {error} stub for unknown ids
-		if (!post || !post.id) {
+		if (!item?.id || (item.type !== "comment" && !item.title)) {
 			throw new HTTPError({ statusCode: 404, message: "Post not found" });
 		}
 
+		if (item.type === "comment") {
+			const title = item.user ? `Comment by ${item.user}` : "Comment";
+			head.push(
+				seoHead({
+					title: buildPageTitle(title),
+					description:
+						item.deleted || item.dead || !item.content
+							? title
+							: htmlToText(item.content).slice(0, 160),
+					path: `/post/${item.id}`,
+				}),
+			);
+
+			return (
+				<Comment
+					comment={item}
+					rootId={item.id}
+					parentHref={item.parent ? `/post/${item.parent}#comment-${item.id}` : undefined}
+				/>
+			);
+		}
+
+		const post = item;
 		const url = post.url.startsWith("http") ? post.url : `/item/${post.id}`;
 		const publishedTime = new Date(post.time * 1000).toISOString();
 		const stats = [
@@ -76,14 +98,8 @@ export default definePage({
 
 						<p class="info">
 							{typeof post.points === "number" && <>{post.points} points by </>}
-							<Link href={`/user/${post.user}`}>{post.user}</Link> {post.time_ago}
-							{post.parent && (
-								<>
-									{" | "}
-									<Link href={`/post/${post.parent}`}>parent</Link>
-								</>
-							)}{" "}
-							| {post.comments_count}{" "}
+							<Link href={`/user/${post.user}`}>{post.user}</Link> {post.time_ago} |{" "}
+							{post.comments_count}{" "}
 							{post.comments_count === 1 ? "comment" : "comments"}
 						</p>
 

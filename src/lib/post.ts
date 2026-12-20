@@ -1,6 +1,8 @@
 export interface Comment {
 	id: number;
-	user: string;
+	type: "comment";
+	parent?: number;
+	user?: string | null;
 	time: number;
 	time_ago: string;
 	content: string;
@@ -13,6 +15,7 @@ export interface Comment {
 
 export interface Post {
 	id: number;
+	type: "link" | "story" | "job" | "poll";
 	title: string;
 	points: number;
 	user: string;
@@ -23,5 +26,4 @@ export interface Post {
 	domain?: string;
 	comments: Comment[];
 	comments_count: number;
-	parent?: number;
 }
