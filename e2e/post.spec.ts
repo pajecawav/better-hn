@@ -14,14 +14,41 @@ test.describe("Post page", () => {
 	test("opens a comment permalink with replies and a parent link", async ({ page }) => {
 		const response = await page.goto("/post/9224");
 		expect(response?.status()).toBe(200);
-		await expect(page).toHaveTitle("Comment by BrandonM | Better HN");
+		await expect(page).toHaveTitle(/Comment by BrandonM on .*Dropbox/);
+		await expect(page.getByTestId("post-title")).toContainText("Dropbox");
+		await expect(page.getByRole("link", { name: "28 comments" })).toHaveAttribute(
+			"href",
+			"/post/8863",
+		);
 		await expect(page.locator("#comment-9224")).toContainText("I have a few qualms");
 		await expect(page.locator("#comment-9272")).toBeVisible();
-		await expect(page.getByRole("link", { name: "parent" }).first()).toHaveAttribute(
+		await expect(page.getByRole("link", { name: "context" })).toHaveAttribute(
 			"href",
 			"/post/8863#comment-9224",
 		);
 		await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(0);
+	});
+
+	test("distinguishes the parent comment from the full discussion", async ({ page }) => {
+		await page.goto("/post/9272");
+		await expect(page.getByTestId("post-title")).toContainText("Dropbox");
+		await expect(page.getByRole("link", { name: "parent" })).toHaveAttribute(
+			"href",
+			"/post/9224",
+		);
+		await page.getByRole("link", { name: "context" }).click();
+		await expect(page).toHaveURL(/\/post\/8863#comment-9272$/);
+		await expect(page.locator("#comment-9272")).toBeVisible();
+	});
+
+	test("keeps the comment readable without story metadata", async ({ page }) => {
+		await page.goto("/post/11003");
+		await expect(page.locator("#comment-11003")).toBeVisible();
+		await expect(page.getByRole("link", { name: "parent" })).toHaveAttribute(
+			"href",
+			"/post/8863",
+		);
+		await expect(page.getByRole("link", { name: "context" })).toHaveCount(0);
 	});
 
 	test("collapses and expands comment", async ({ page }) => {

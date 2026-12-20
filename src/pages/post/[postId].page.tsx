@@ -9,6 +9,44 @@ import { replaceHnPostLinks } from "~/lib/link";
 import type { Comment as CommentItem, Post } from "~/lib/post";
 import { htmlToText, jsonLdScript, postJsonLd, seoHead } from "~/lib/seo";
 import { buildPageTitle } from "~/lib/title";
+import type { TopicItem } from "~/lib/topic";
+
+const PostHeader = ({ post, content }: { post: TopicItem; content?: string }) => {
+	const discussion = `/post/${post.id}`;
+	const url = post.url && /^https?:\/\//i.test(post.url) ? post.url : discussion;
+	return (
+		<div class="post" data-testid="post">
+			<article class="item">
+				<Link href={url}>
+					<h1 class="title" data-testid="post-title">
+						{post.title}
+					</h1>
+					{post.domain && <span class="domain"> ({post.domain})</span>}
+				</Link>
+
+				<p class="info">
+					{typeof post.points === "number" && <>{post.points} points </>}
+					{post.user && (
+						<>
+							by <Link href={`/user/${post.user}`}>{post.user}</Link>{" "}
+						</>
+					)}
+					{post.time_ago} |{" "}
+					<Link href={discussion}>
+						{post.comments_count} {post.comments_count === 1 ? "comment" : "comments"}
+					</Link>
+				</p>
+
+				{content && (
+					<div
+						class="content"
+						dangerouslySetInnerHTML={{ __html: replaceHnPostLinks(content) }}
+					/>
+				)}
+			</article>
+		</div>
+	);
+};
 
 export default definePage({
 	render: async (event, { head }) => {
@@ -32,7 +70,7 @@ export default definePage({
 			const title = item.user ? `Comment by ${item.user}` : "Comment";
 			head.push(
 				seoHead({
-					title: buildPageTitle(title),
+					title: buildPageTitle(item.story ? `${title} on ${item.story.title}` : title),
 					description:
 						item.deleted || item.dead || !item.content
 							? title
@@ -42,16 +80,18 @@ export default definePage({
 			);
 
 			return (
-				<Comment
-					comment={item}
-					rootId={item.id}
-					parentHref={item.parent ? `/post/${item.parent}#comment-${item.id}` : undefined}
-				/>
+				<>
+					{item.story && <PostHeader post={item.story} />}
+					<Comment
+						comment={item}
+						rootId={item.id}
+						parentHref={item.parent ? `/post/${item.parent}` : undefined}
+					/>
+				</>
 			);
 		}
 
 		const post = item;
-		const url = post.url.startsWith("http") ? post.url : `/item/${post.id}`;
 		const publishedTime = new Date(post.time * 1000).toISOString();
 		const stats = [
 			typeof post.points === "number" && `${post.points} points`,
@@ -87,32 +127,7 @@ export default definePage({
 
 		return (
 			<>
-				<div class="post" data-testid="post">
-					<article class="item">
-						<Link href={url}>
-							<h1 class="title" data-testid="post-title">
-								{post.title}
-							</h1>
-							{post.domain && <span class="domain"> ({post.domain})</span>}
-						</Link>
-
-						<p class="info">
-							{typeof post.points === "number" && <>{post.points} points by </>}
-							<Link href={`/user/${post.user}`}>{post.user}</Link> {post.time_ago} |{" "}
-							{post.comments_count}{" "}
-							{post.comments_count === 1 ? "comment" : "comments"}
-						</p>
-
-						{post.content && (
-							<div
-								class="content"
-								dangerouslySetInnerHTML={{
-									__html: replaceHnPostLinks(post.content),
-								}}
-							/>
-						)}
-					</article>
-				</div>
+				<PostHeader post={post} content={post.content} />
 
 				{post.comments.map((comment, index) => (
 					<Comment

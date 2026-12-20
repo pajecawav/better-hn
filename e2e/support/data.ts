@@ -26,18 +26,24 @@ const comment = (id: number): Comment => ({
 	url: `/item?id=${id}`,
 });
 
+export const reply: Comment = {
+	...comment(9272),
+	parent: 9224,
+	user: "dhouston",
+};
+
 export const thread: Comment = {
 	...comment(9224),
 	parent: 8863,
 	user: "BrandonM",
 	content: "<p>I have a few qualms with this app:",
-	comments: [comment(9272)],
+	comments: [reply],
 	comments_count: 1,
 };
 
-export const post: Post = {
+export const story = {
 	id: 8863,
-	type: "link",
+	type: "link" as const,
 	title: "My YC app: Dropbox - Throw away your USB drive",
 	points: 100,
 	user: "pg",
@@ -46,6 +52,10 @@ export const post: Post = {
 	url: "https://example.com/dropbox",
 	domain: "example.com",
 	comments_count: 28,
+};
+
+export const post: Post = {
+	...story,
 	comments: [
 		thread,
 		...Array.from({ length: 15 }, (_, i) => comment(10100 + i)),

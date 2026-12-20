@@ -35,6 +35,14 @@ export const Comment = ({ comment, rootId, parentHref, prevId, nextId }: Comment
 							<Link href={parentHref}>parent</Link>
 						</>
 					)}
+					{comment.story_id && (
+						<>
+							{" | "}
+							<Link href={`/post/${comment.story_id}${commentLink(comment.id)}`}>
+								context
+							</Link>
+						</>
+					)}
 					{prevId && (
 						<>
 							{" | "}

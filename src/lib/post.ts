@@ -1,7 +1,11 @@
+import type { TopicItem } from "./topic";
+
 export interface Comment {
 	id: number;
 	type: "comment";
 	parent?: number;
+	story_id?: number;
+	story?: TopicItem;
 	user?: string | null;
 	time: number;
 	time_ago: string;

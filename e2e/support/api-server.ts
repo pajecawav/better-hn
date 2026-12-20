@@ -1,5 +1,5 @@
 import { createServer } from "node:http";
-import { API_URL, post, stories, thread, user } from "./data.ts";
+import { API_URL, post, reply, stories, story, thread, user } from "./data.ts";
 
 const unhandled: string[] = [];
 
@@ -22,7 +22,11 @@ createServer((req, res) => {
 	} else if (req.method === "GET" && url.pathname === "/item/8863") {
 		body = post;
 	} else if (req.method === "GET" && url.pathname === "/item/9224") {
-		body = thread;
+		body = { ...thread, story_id: story.id, story };
+	} else if (req.method === "GET" && url.pathname === "/item/9272") {
+		body = { ...reply, story_id: story.id, story };
+	} else if (req.method === "GET" && url.pathname === "/item/11003") {
+		body = { ...reply, id: 11003, parent: 8863 };
 	} else if (req.method === "GET" && url.pathname === "/item/999999999999") {
 		status = 404;
 		body = { error: "Item not found" };
