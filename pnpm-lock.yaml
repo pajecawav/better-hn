@@ -216,9 +216,6 @@ importers:
       husky:
         specifier: ^9.1.7
         version: 9.1.7
-      lint-staged:
-        specifier: ^17.7.0
-        version: 17.7.0
       miniflare:
         specifier: ^5.20261208.0
         version: 5.20261208.1(@types/node@26.6.12)
