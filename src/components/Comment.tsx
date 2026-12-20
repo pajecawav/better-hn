@@ -16,7 +16,7 @@ export const Comment = ({ comment, rootId, parentHref, prevId, nextId }: Comment
 	return (
 		<article id={`comment-${comment.id}`} class="comment" data-testid="comment">
 			<div class="commentBody" tabindex={-1} data-testid="comment-body">
-				<p class="info">
+				<p class={comment.story ? "info threadInfo" : "info"}>
 					{comment.user && (
 						<Link class="user commentUser" href={`/user/${comment.user}`}>
 							{comment.user}
@@ -63,6 +63,12 @@ export const Comment = ({ comment, rootId, parentHref, prevId, nextId }: Comment
 						<span class="fold">[–]</span>
 						<span class="unfold">[{comment.comments_count + 1} more]</span>
 					</button>
+					{comment.story && (
+						<>
+							{" |\u00a0on:\u00a0"}
+							<Link href={`/post/${comment.story.id}`}>{comment.story.title}</Link>
+						</>
+					)}
 				</p>
 
 				{comment.dead || comment.deleted ? (

@@ -15,8 +15,10 @@ test.describe("Post page", () => {
 		const response = await page.goto("/post/9224");
 		expect(response?.status()).toBe(200);
 		await expect(page).toHaveTitle(/Comment by BrandonM on .*Dropbox/);
-		await expect(page.getByTestId("post-title")).toContainText("Dropbox");
-		await expect(page.getByRole("link", { name: "28 comments" })).toHaveAttribute(
+		await expect(page.getByTestId("post")).toHaveCount(0);
+		const info = page.getByTestId("comment-body").first().locator(".info");
+		await expect(info).toContainText("on: My YC app: Dropbox");
+		await expect(info.getByRole("link", { name: /Dropbox/ })).toHaveAttribute(
 			"href",
 			"/post/8863",
 		);
@@ -31,7 +33,10 @@ test.describe("Post page", () => {
 
 	test("distinguishes the parent comment from the full discussion", async ({ page }) => {
 		await page.goto("/post/9272");
-		await expect(page.getByTestId("post-title")).toContainText("Dropbox");
+		await expect(page.getByRole("link", { name: /Dropbox/ })).toHaveAttribute(
+			"href",
+			"/post/8863",
+		);
 		await expect(page.getByRole("link", { name: "parent" })).toHaveAttribute(
 			"href",
 			"/post/9224",

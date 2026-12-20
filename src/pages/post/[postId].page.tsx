@@ -9,9 +9,8 @@ import { replaceHnPostLinks } from "~/lib/link";
 import type { Comment as CommentItem, Post } from "~/lib/post";
 import { htmlToText, jsonLdScript, postJsonLd, seoHead } from "~/lib/seo";
 import { buildPageTitle } from "~/lib/title";
-import type { TopicItem } from "~/lib/topic";
 
-const PostHeader = ({ post, content }: { post: TopicItem; content?: string }) => {
+const PostHeader = ({ post }: { post: Post }) => {
 	const discussion = `/post/${post.id}`;
 	const url = post.url && /^https?:\/\//i.test(post.url) ? post.url : discussion;
 	return (
@@ -38,10 +37,10 @@ const PostHeader = ({ post, content }: { post: TopicItem; content?: string }) =>
 					</Link>
 				</p>
 
-				{content && (
+				{post.content && (
 					<div
 						class="content"
-						dangerouslySetInnerHTML={{ __html: replaceHnPostLinks(content) }}
+						dangerouslySetInnerHTML={{ __html: replaceHnPostLinks(post.content) }}
 					/>
 				)}
 			</article>
@@ -81,14 +80,11 @@ export default definePage({
 			);
 
 			return (
-				<>
-					{item.story && <PostHeader post={item.story} />}
-					<Comment
-						comment={item}
-						rootId={item.id}
-						parentHref={item.parent ? `/post/${item.parent}` : undefined}
-					/>
-				</>
+				<Comment
+					comment={item}
+					rootId={item.id}
+					parentHref={item.parent ? `/post/${item.parent}` : undefined}
+				/>
 			);
 		}
 
@@ -128,7 +124,7 @@ export default definePage({
 
 		return (
 			<>
-				<PostHeader post={post} content={post.content} />
+				<PostHeader post={post} />
 
 				{post.comments.map((comment, index) => (
 					<Comment
