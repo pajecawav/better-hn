@@ -15,7 +15,7 @@
 		"prepare": "pt prepare"
 	},
 	"devDependencies": {
-		"@pajecawav/tools": "^0.1.1",
+		"@pajecawav/tools": "^0.2.0",
 		"@pajecawav/yamf": "^0.1.0",
 		"@playwright/test": "^1.65.2",
 		"@types/node": "^26.6.12",
