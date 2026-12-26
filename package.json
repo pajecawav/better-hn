@@ -18,30 +18,30 @@
 		"prepare": "pt prepare"
 	},
 	"devDependencies": {
-		"@pajecawav/tools": "^0.1.1",
+		"@pajecawav/tools": "^0.2.0",
 		"@pajecawav/yamf": "^0.1.0",
-		"@playwright/test": "^1.65.2",
+		"@playwright/test": "^1.66.1",
 		"@types/node": "^26.6.12",
 		"cross-env": "^10.1.0",
-		"hono": "^5.0.1",
+		"hono": "^5.0.5",
 		"husky": "^9.1.7",
-		"lint-staged": "^17.7.0",
-		"miniflare": "^5.20261208.0",
-		"nitro": "3.0.261211-rc",
+		"lint-staged": "^17.7.1",
+		"miniflare": "^5.20261217.1",
+		"nitro": "3.0.26122300",
 		"npm-run-all2": "^9.1.0",
-		"oxfmt": "^0.82.0",
-		"oxlint": "^1.97.0",
-		"oxlint-tsgolint": "^7.0.2009",
-		"rimraf": "^6.1.4",
+		"oxfmt": "^0.84.0",
+		"oxlint": "^1.99.0",
+		"oxlint-tsgolint": "^7.1.2000",
+		"rimraf": "^6.1.6",
 		"sass": "^1.109.0",
 		"tailwind-vars": "^0.1.6",
 		"tiny-server-timing": "^0.1.6",
-		"vite": "^8.4.2"
+		"vite": "^8.4.6"
 	},
-	"packageManager": "pnpm@12.29.0",
+	"packageManager": "pnpm@12.30.1",
 	"dependencies": {
 		"ofetch": "^1.5.1",
 		"swr": "^2.5.1",
-		"typescript": "^7.0.2"
+		"typescript": "^7.1.2"
 	}
 }
