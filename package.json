@@ -28,7 +28,7 @@
 		"oxlint": "^1.100.0",
 		"oxlint-tsgolint": "^7.1.2000",
 		"rimraf": "^6.1.7",
-		"sass": "^1.109.0",
+		"sass": "^2.3.0",
 		"tailwind-vars": "^0.1.6",
 		"tiny-server-timing": "^0.1.6",
 		"vite": "^8.4.6"
