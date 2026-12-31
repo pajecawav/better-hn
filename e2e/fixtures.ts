@@ -11,6 +11,13 @@ export const test = base.extend<{ apiGuard: void }>({
 			if (url.origin === APP_URL) {
 				return route.continue();
 			}
+			if (url.href === "https://lana.pajecawav.dev/t.js") {
+				return route.fulfill({
+					contentType: "application/javascript",
+					headers: { "Access-Control-Allow-Origin": "*" },
+					body: "",
+				});
+			}
 			if (url.origin === "https://hn.algolia.com") {
 				try {
 					return await route.fulfill({ json: searchResponse(url) });
