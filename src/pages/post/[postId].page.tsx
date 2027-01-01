@@ -66,6 +66,7 @@ export default definePage({
 			throw new HTTPError({ statusCode: 404, message: "Post not found" });
 		}
 
+		head.push({ meta: [{ name: "lana-route", content: "/post/:id" }] });
 		if (item.type === "comment") {
 			const title = item.user ? `Comment by ${item.user}` : "Comment";
 			head.push(

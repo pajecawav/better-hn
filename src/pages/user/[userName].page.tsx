@@ -114,6 +114,7 @@ export default definePage({
 			throw new HTTPError({ statusCode: 404, message: "User not found" });
 		}
 
+		head.push({ meta: [{ name: "lana-route", content: "/user/:name" }] });
 		const profilePath = `/user/${encodeURIComponent(user.id)}`;
 		const activityPath = (kind: Activity["kind"], pageNumber = 1) =>
 			`${profilePath}?tab=${kind}${pageNumber > 1 ? `&page=${pageNumber}` : ""}`;

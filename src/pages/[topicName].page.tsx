@@ -43,6 +43,7 @@ export default definePage({
 		}
 
 		const seo = TOPIC_SEO[topic.name];
+		head.push({ meta: [{ name: "lana-route", content: "/:topic" }] });
 
 		event.res.headers.set("cache-control", "public, max-age=60, stale-while-revalidate=10");
 

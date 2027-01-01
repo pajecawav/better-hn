@@ -6,6 +6,7 @@ import { buildPageTitle } from "~/lib/title";
 
 export default definePage({
 	render: (event, { head }) => {
+		head.push({ meta: [{ name: "lana-route", content: "/search" }] });
 		const initialQuery = event.url.searchParams.get("q") ?? "";
 		const sortParam = event.url.searchParams.get("sort");
 		const rangeParam = event.url.searchParams.get("range");
